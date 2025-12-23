@@ -9,4 +9,10 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('food-card');
+
+  selectDish(dishName: string) {
+    alert(`You have selected ${dishName}`);
+  }
 }
+
+
