@@ -1,6 +1,6 @@
 <h1 class="title">🍴 Popular Foods</h1>
 
-<!-- 🔍 Search -->
+<!-- Search -->
 <div class="search-box">
   <input
     type="text"
@@ -9,28 +9,73 @@
   />
 </div>
 
-<div
-  class="card-container"
-  [class.single]="filteredFoods.length === 1"
->
-  <div
-  class="food-card"
-  *ngFor="let food of filteredFoods"
-  (click)="selectDish(food.name)"
->
-  <div class="image-wrapper">
-    <img [src]="food.img" [alt]="food.name" />
-  </div>
+<!-- 🔥 VEG / NON-VEG TOGGLE (ADD HERE) -->
+<div class="food-filter">
+  <button
+    class="filter-chip"
+    [class.active]="foodFilter === 'all'"
+    (click)="foodFilter = 'all'">
+    All
+  </button>
 
-  <div class="card-body">
-    <h3>{{ food.name }}</h3>
-    <p>{{ food.desc }}</p>
-  </div>
+  <button
+    class="filter-chip veg"
+    [class.active]="foodFilter === 'veg'"
+    (click)="foodFilter = 'veg'">
+    Veg
+  </button>
+
+  <button
+    class="filter-chip nonveg"
+    [class.active]="foodFilter === 'non-veg'"
+    (click)="foodFilter = 'non-veg'">
+    Non-Veg
+  </button>
 </div>
 
 
+<!-- Add Food Component -->
+<app-add-cards (foodAdded)="loadFoods()"></app-add-cards>
 
-<!-- 🍞 Toast -->
+<!-- Cards -->
+<div
+  class="card-container"
+  [class.single]="filteredFoods.length === 1">
+
+  <div class="food-card" *ngFor="let food of filteredFoods">
+
+    <div class="image-wrapper">
+      <img
+        [src]="'http://localhost:3000/uploads/' + food.image"
+        [alt]="food.name"
+      />
+    </div>
+
+    <div class="card-body">
+      <h3>
+  {{ food.name }}
+
+  <span
+    class="food-dot"
+    [ngClass]="{
+      'veg-dot': food.type === 'veg',
+      'nonveg-dot': food.type === 'non-veg'
+    }">
+  </span>
+</h3>
+
+      <p>{{ food.description }}</p>
+
+      <!-- DELETE BUTTON -->
+      <button (click)="deleteFood(food.id); $event.stopPropagation()">
+        Delete
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
 <div class="toast" *ngIf="showToast">
   {{ toastMessage }}
 </div>
